@@ -1,0 +1,65 @@
+
+model Library
+
+enum BookStatus {available, booked, borrowed}
+
+-- classes
+class Person
+attributes 
+  name : String
+end
+
+class Member < Person
+attributes 
+  memberId : Integer
+  borrowLimit : Integer
+end
+
+class Admin < Person
+attributes 
+  adminId : Integer
+end
+
+class BookTitle
+attributes
+  bookName : String
+  waiting : Sequence(Member)
+end
+
+class BookCopy
+attributes
+  copyCode : Integer
+  status : BookStatus
+end
+
+
+-- associations
+association CopiesOf between 
+  BookTitle[1] role titleOf
+  BookCopy[*] role copies
+qualified by
+  isbn : String
+end
+
+associationclass Loan between 
+  Member[1] role borrower
+  BookCopy[1] role copy
+attributes
+  startDate : Integer
+  dueDate : Integer
+  active : Boolean
+end
+
+association WaitingFor between 
+  Member[*] role waitList
+  BookTitle[*] role waitingFor
+end
+
+
+-- OCL constraints
+
+constraints
+
+
+
+
